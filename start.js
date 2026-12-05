@@ -3,7 +3,9 @@
 // tablist inside a panel belongs to that panel. The choice is kept in localStorage and a panel
 // can be linked to directly (index.html#start-quarkus), as can a heading inside one
 // (index.html#quarkus-example-applications): the link selects the tab, and the tabs around it.
-// The link icon next to the tabs (#start-link) points to the panel shown and copies that link.
+// A link icon after the platform tabs points to the panel shown and copies that link; it is built
+// here, as it is of no use without this script. A fragment in the address bar that names a panel
+// follows the tabs, so that it never names a panel other than the one shown.
 (function () {
   var lists = Array.prototype.slice.call(document.querySelectorAll('.switch[role="tablist"]'));
   if (lists.length === 0) { return; }
@@ -56,39 +58,57 @@
   // The link icon: its href is the panel shown, so it can be copied from the context menu as
   // well; a click copies it and says so. Without a clipboard the click follows the link, which
   // puts it into the address bar.
-  var link = document.getElementById('start-link');
-  var note = link && link.querySelector('.said');
+  var link = document.createElement('a');
+  link.className = 'switch-link';
+  link.title = 'Copy the link to this guide';
+  link.setAttribute('aria-label', link.title);
+  link.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+    + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/>'
+    + '<path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg><span class="said" aria-live="polite"></span>';
+  var note = link.querySelector('.said');
+  lists[0].parentNode.appendChild(link);
   function pointLink() {
-    var shown = link && selectedTab(lists[0]);
+    var shown = selectedTab(lists[0]);
     if (shown) { link.setAttribute('href', '#' + deepestPanel(shown).id); }
   }
-  if (link) {
-    link.addEventListener('click', function (event) {
-      if (!(navigator.clipboard && navigator.clipboard.writeText)) { return; }
-      event.preventDefault();
-      var hash = link.getAttribute('href');
-      navigator.clipboard.writeText(link.href).then(function () {
-        link.setAttribute('data-copied', '');
-        if (note) { note.textContent = 'Link copied'; }
-        setTimeout(function () {
-          link.removeAttribute('data-copied');
-          if (note) { note.textContent = ''; }
-        }, 1800);
-      }, function () { location.hash = hash; });
-    });
+  link.addEventListener('click', function (event) {
+    if (!(navigator.clipboard && navigator.clipboard.writeText)) { return; }
+    event.preventDefault();
+    var hash = link.getAttribute('href');
+    navigator.clipboard.writeText(link.href).then(function () {
+      link.setAttribute('data-copied', '');
+      note.textContent = 'Link copied';
+      setTimeout(function () { link.removeAttribute('data-copied'); note.textContent = ''; }, 1800);
+    }, function () { location.hash = hash; });
+  });
+
+  // the element the fragment names, if it is a panel or inside one
+  function inPanel(hash) {
+    var target = hash.length > 1 && document.getElementById(hash.slice(1));
+    return target && target.closest('[role="tabpanel"]') ? target : null;
+  }
+
+  // A tab chosen by hand: a fragment that names a panel, from the link the page was opened with,
+  // would now name one that is not shown, bring it back on reload and make that link do nothing
+  // when followed again. It becomes the panel shown, without a history entry or a scroll.
+  function choose(tab, focus) {
+    select(tab, focus);
+    if (inPanel(location.hash)) {
+      try { history.replaceState(history.state, '', '#' + deepestPanel(tab).id); } catch (e) { /* keep the fragment */ }
+    }
   }
 
   lists.forEach(function (list) {
     var own = tabsOf(list);
     own.forEach(function (tab, index) {
-      tab.addEventListener('click', function () { select(tab, false); });
+      tab.addEventListener('click', function () { choose(tab, false); });
       tab.addEventListener('keydown', function (event) {
         var next;
         if (event.key === 'ArrowRight' || event.key === 'ArrowDown') { next = own[(index + 1) % own.length]; }
         else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') { next = own[(index - 1 + own.length) % own.length]; }
         else if (event.key === 'Home') { next = own[0]; }
         else if (event.key === 'End') { next = own[own.length - 1]; }
-        if (next) { event.preventDefault(); select(next, true); }
+        if (next) { event.preventDefault(); choose(next, true); }
       });
     });
   });
@@ -98,7 +118,7 @@
   // On load the scroll is instant, like the browser's own jump to a fragment; a click on a link
   // to a panel scrolls smoothly.
   function fromHash(instant) {
-    var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    var target = inPanel(location.hash);
     var panel = target && target.closest('[role="tabpanel"]');
     var tab = panel && byPanelId(panel.id);
     if (!tab) { return false; }
@@ -123,4 +143,11 @@
   }
   pointLink();
   window.addEventListener('hashchange', function () { fromHash(false); });
+  // A link to the fragment the address bar has already changes nothing, so no hashchange: go there
+  // all the same, as the reader may have scrolled away.
+  document.addEventListener('click', function (event) {
+    var a = event.target.closest && event.target.closest('a[href]');
+    if (!a || a === link || event.defaultPrevented || a.hash !== location.hash || a.href !== location.href) { return; }
+    if (fromHash(false)) { event.preventDefault(); }
+  });
 })();
