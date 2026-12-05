@@ -3,6 +3,7 @@
 // tablist inside a panel belongs to that panel. The choice is kept in localStorage and a panel
 // can be linked to directly (index.html#start-quarkus), as can a heading inside one
 // (index.html#quarkus-example-applications): the link selects the tab, and the tabs around it.
+// The link icon next to the tabs (#start-link) points to the panel shown and copies that link.
 (function () {
   var lists = Array.prototype.slice.call(document.querySelectorAll('.switch[role="tablist"]'));
   if (lists.length === 0) { return; }
@@ -49,6 +50,32 @@
     for (var t = tab; t; t = parentTab(t.closest('[role="tablist"]'))) { selectInList(t); }
     if (focus) { tab.focus(); }
     try { localStorage.setItem(key, deepestPanel(tab).id); } catch (e) { /* storage unavailable */ }
+    pointLink();
+  }
+
+  // The link icon: its href is the panel shown, so it can be copied from the context menu as
+  // well; a click copies it and says so. Without a clipboard the click follows the link, which
+  // puts it into the address bar.
+  var link = document.getElementById('start-link');
+  var note = link && link.querySelector('.said');
+  function pointLink() {
+    var shown = link && selectedTab(lists[0]);
+    if (shown) { link.setAttribute('href', '#' + deepestPanel(shown).id); }
+  }
+  if (link) {
+    link.addEventListener('click', function (event) {
+      if (!(navigator.clipboard && navigator.clipboard.writeText)) { return; }
+      event.preventDefault();
+      var hash = link.getAttribute('href');
+      navigator.clipboard.writeText(link.href).then(function () {
+        link.setAttribute('data-copied', '');
+        if (note) { note.textContent = 'Link copied'; }
+        setTimeout(function () {
+          link.removeAttribute('data-copied');
+          if (note) { note.textContent = ''; }
+        }, 1800);
+      }, function () { location.hash = hash; });
+    });
   }
 
   lists.forEach(function (list) {
@@ -94,5 +121,6 @@
     var tab = remembered && byPanelId(remembered);
     if (tab) { select(tab, false); }
   }
+  pointLink();
   window.addEventListener('hashchange', function () { fromHash(false); });
 })();
