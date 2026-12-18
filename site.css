@@ -326,6 +326,15 @@ article.news .body pre { margin: 0 0 1rem; }
 .page-title { padding-block: 48px 0; }
 .page-title h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); }
 .page-title .note { margin-top: 4px; }
+.people { display: grid; gap: 16px; margin-top: 20px; }
+.card.person { display: flex; align-items: flex-start; gap: 20px; }
+.card.person img { width: 96px; height: 96px; flex: none; border-radius: 50%; border: 1px solid var(--line); }
+.card.person h3 { margin: 0; }
+.card.person .role { font-size: .85rem; font-weight: 600; margin-bottom: .6rem; }
+.card.person p, .card.person ul { max-width: 80ch; }
+.card.person ul { margin: .5rem 0 .75rem; padding-left: 1.2rem; color: var(--fg-muted); font-size: .95rem; }
+.card.person li { margin-bottom: .3rem; text-wrap: pretty; }
+@media (max-width: 560px) { .card.person { flex-direction: column; gap: 12px; } .card.person img { width: 72px; height: 72px; } }
 
 /* framework switch of the getting started section */
 .switch { display: inline-flex; gap: 4px; padding: 4px; margin: 4px 0 20px; background: var(--bg-code); border: 1px solid var(--line); border-radius: 10px; }

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About · easyssf</title>
+<meta name="description" content="Who is behind easyssf: the maintainer, where the project comes from, how it is maintained and how to support it.">
+<link rel="icon" href="easyssf-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://easyssf.org/about.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#fdf8f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171210" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="easyssf">
+<meta property="og:title" content="About · easyssf">
+<meta property="og:description" content="Who is behind easyssf: the maintainer, where the project comes from, how it is maintained and how to support it.">
+<meta property="og:url" content="https://easyssf.org/about.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://easyssf.org/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://easyssf.org/og-image.png">
+<link rel="stylesheet" href="site.css">
+<script>/* the chosen theme, before the first paint */try{var t=localStorage.getItem('easyssf.theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="easyssf">
+      <img src="easyssf-icon.svg" alt="" width="26" height="26">
+      easyssf
+    </a>
+    <nav class="top">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#usecases" class="hide-xs">Use cases</a>
+      <a href="index.html#start" class="hide-xs">Getting started</a>
+      <a href="index.html#specs" class="hide-sm">Specifications</a>
+      <a href="tools.html">Tools</a>
+      <a href="news.html">News</a>
+      <a href="about.html" class="hide-sm">About</a>
+      <a href="index.html#code">Code <svg class="gh" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Theme: follows the system" title="Theme: follows the system">
+        <svg class="icon-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+        <svg class="icon-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap page-title">
+    <h1>About</h1>
+    <p class="muted intro">easyssf is an open source project, developed and maintained by Thomas Darimont. This page
+      says who that is, where the project comes from and what you can expect from it.</p>
+  </div>
+
+  <section id="maintainers">
+    <div class="wrap">
+      <h2>The maintainers</h2>
+      <div class="people">
+        <article class="card person" id="thomas-darimont">
+          <img src="img/thomas-darimont.jpg" alt="" width="96" height="96">
+          <div>
+            <h3>Thomas Darimont</h3>
+            <p class="role">Founder and maintainer</p>
+            <p>I work on identity and access management. easyssf builds on three things I did before it:</p>
+            <ul>
+              <li>I take part in the Shared Signals working group of the OpenID Foundation, where SSF, CAEP and RISC
+                are specified and SSF 1.1 is being prepared.</li>
+              <li>I implemented the SSF transmitter and receiver support in Keycloak. The transmitter is what easyssf
+                is tested against.</li>
+              <li>I implemented the SSF tests for receivers and transmitters in the conformance suite of the OpenID
+                Foundation.</li>
+            </ul>
+            <p class="links"><a href="https://github.com/thomasdarimont">GitHub</a></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="history">
+    <div class="wrap">
+      <h2>Where the project comes from</h2>
+      <p class="intro">The work easyssf is built from began in March 2025. The project in its current form started in
+        October 2026 with the Java library, and the ports to .NET, Go, Rust and Python followed within weeks. Every
+        feature is built in the Java library first and then ported to the other platforms, adapted to how each one
+        works. The <a href="news.html">news page</a> has every release.</p>
+    </div>
+  </section>
+
+  <section id="commitment">
+    <div class="wrap">
+      <h2>What you can expect</h2>
+      <p class="intro">easyssf is licensed under the Apache License 2.0 and will stay open source. It is maintained by
+        one person at the moment, and I am committed to supporting it for the long term. Version 1.0 is planned for the
+        first quarter of 2027. Until then the API is already quite stable, and I expect few changes apart from more
+        configuration options.</p>
+      <p class="intro">If something is missing, awkward or wrong, please open an
+        <a href="https://github.com/easyssf/easyssf-java/issues">issue on GitHub</a>.</p>
+    </div>
+  </section>
+
+  <section id="support">
+    <div class="wrap">
+      <h2>Supporting the project</h2>
+      <p class="intro">To keep the long-term maintenance sustainable, I am looking for sponsoring and funding. If your
+        organisation relies on easyssf or on the Shared Signals Framework and would like to support the work, you can
+        <a href="https://github.com/sponsors/easyssf">sponsor easyssf on GitHub</a> or write to
+        <a href="mailto:oss@easyssf.org">oss@easyssf.org</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>easyssf is open source under the Apache License 2.0. Contact: <a href="mailto:oss@easyssf.org">oss@easyssf.org</a></span>
+    <span>
+      <a href="about.html">About</a> ·
+      <a href="https://github.com/easyssf/easyssf-java">GitHub</a> ·
+      <a href="https://github.com/easyssf/easyssf-java/issues">Issues</a> ·
+      <a href="https://github.com/easyssf/easyssf-java#readme">Documentation</a>
+    </span>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
