@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SSF receiver · easyssf</title>
+<meta name="description" content="The easyssf receiver for the OpenID Shared Signals Framework: why your application needs one, how it works, what you can do with it, and how to add it to a Spring Boot, Quarkus, plain Java, .NET, Go, Rust or Python application.">
+<link rel="icon" href="easyssf-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://easyssf.org/receiver.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#fdf8f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171210" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="easyssf">
+<meta property="og:title" content="SSF receiver · easyssf">
+<meta property="og:description" content="The easyssf receiver for the OpenID Shared Signals Framework: why your application needs one, how it works, what you can do with it, and how to add it to a Spring Boot, Quarkus, plain Java, .NET, Go, Rust or Python application.">
+<meta property="og:url" content="https://easyssf.org/receiver.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://easyssf.org/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://easyssf.org/og-image.png">
+<link rel="stylesheet" href="site.css">
+<script>/* the chosen theme, before the first paint */try{var t=localStorage.getItem('easyssf.theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="easyssf">
+      <img src="easyssf-icon.svg" alt="" width="26" height="26">
+      easyssf
+    </a>
+    <nav class="top">
+      <a href="receiver.html">Receiver</a>
+      <a href="index.html#specs" class="hide-sm">Specifications</a>
+      <a href="tools.html">Tools</a>
+      <a href="news.html">News</a>
+      <a href="about.html" class="hide-sm">About</a>
+      <a href="index.html#code">Code <svg class="gh" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Theme: follows the system" title="Theme: follows the system">
+        <svg class="icon-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+        <svg class="icon-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap page-title">
+    <h1>SSF receiver</h1>
+    <p class="muted intro">The easyssf receiver takes the security events a Shared Signals transmitter sends, verifies
+      them and acts on them in your Java, .NET, Go, Rust or Python application.</p>
+    <div class="badges">
+      <a class="badge" href="#why">Why a receiver</a>
+      <a class="badge" href="#how">How it works</a>
+      <a class="badge" href="#usecases">Use cases</a>
+      <a class="badge" href="#start">Getting started</a>
+    </div>
+  </div>
+
+<section id="why">
+  <div class="wrap">
+    <h2>Why an SSF receiver?</h2>
+    <p class="muted intro">Your identity provider knows the moment a user signs out everywhere, loses
+      a device, changes a password or trips a risk rule. Your application does not: its session and its access tokens
+      stay valid until they expire. A Shared Signals receiver closes that gap.</p>
+    <div class="grid why">
+      <div class="card">
+        <h3 id="without-a-receiver">Without a receiver</h3>
+        <p>You shorten token lifetimes, poll token introspection on every request, or write the Security Event Token
+          verification, replay protection and stream management yourself. OpenID back-channel logout covers logout
+          only, and a logout request that gets lost on the way stays lost: there is no retry and nothing to poll. It says
+          nothing about credentials, risk or provisioning either.</p>
+      </div>
+      <div class="card">
+        <h3 id="with-easyssf">With easyssf</h3>
+        <p>The receiver verifies the events and acts on them: it rejects the revoked tokens and ends the sessions in the
+          security layer of your framework, out of the box. The events it cannot act on alone, it hands to a handler of
+          yours. One library, one behaviour, on the JVM, .NET, Go, Rust and Python. <a href="#start">Get started</a> with
+          the integration for your framework.</p>
+      </div>
+      <div class="card">
+        <h3 id="try-it-first">Try it before you commit</h3>
+        <p>The <a href="https://shared-signals.dev/playground/">shared-signals.dev playground</a> and
+          <a href="https://caep.dev">caep.dev</a> run public transmitters, so you can send yourself a CAEP event from the
+          browser without an identity provider. The <a href="#usecases">example applications</a> come with a Keycloak
+          setup for the full round trip.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="muted intro">A transmitter, usually your identity provider, delivers Security Event Tokens (SETs)
+      to your application, either by pushing them to an endpoint or by letting the application poll for them.
+      easyssf verifies each token, skips duplicates and routes the events to the integrations that act on them.</p>
+
+    <div class="diagram">
+      <svg viewBox="0 0 960 320" role="img" aria-labelledby="diag-title">
+        <title id="diag-title">The transmitter pushes signed Security Event Tokens to your application, or the application polls for them periodically; inside the application the easyssf receiver library verifies them and acts on the resource server, the OIDC client and your handlers</title>
+        <defs>
+          <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5e4d44"/></marker>
+          <marker id="arrowhead-accent" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="accent" d="M0,0 L8,4 L0,8 z" fill="#c43f1a"/></marker>
+          <marker id="arrowhead-small" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#5e4d44"/></marker>
+        </defs>
+
+        <!-- transmitter, outside the application -->
+        <rect class="box" x="14" y="110" width="176" height="100" rx="10"/>
+        <text class="title" x="102" y="145" text-anchor="middle">Transmitter</text>
+        <text class="small" x="102" y="166" text-anchor="middle">identity provider, e.g. Keycloak</text>
+        <text class="small" x="102" y="186" text-anchor="middle">signs SETs with its JWK Set</text>
+
+        <!-- your application: everything on the right runs inside it -->
+        <rect class="box app" x="300" y="20" width="640" height="280" rx="14"/>
+        <text class="title" x="320" y="48">Your application</text>
+        <text class="small" x="320" y="66">Spring Boot, Quarkus or any other JVM application; easyssf-receiver is a library inside it</text>
+
+        <!-- the receiver library -->
+        <rect class="box accent" x="330" y="84" width="280" height="196" rx="12"/>
+        <text class="title" x="470" y="110" text-anchor="middle">easyssf receiver</text>
+        <rect class="box" x="350" y="124" width="240" height="32" rx="7"/>
+        <text x="470" y="145" text-anchor="middle">verify the SET · RFC 8417</text>
+        <rect class="box" x="350" y="164" width="240" height="32" rx="7"/>
+        <text x="470" y="185" text-anchor="middle">skip duplicates (jti)</text>
+        <rect class="box" x="350" y="204" width="240" height="32" rx="7"/>
+        <text x="470" y="225" text-anchor="middle">dispatch to event handlers</text>
+        <text class="small" x="470" y="256" text-anchor="middle">stream management · metrics</text>
+        <text class="small" x="470" y="271" text-anchor="middle">state in memory or in your database</text>
+
+        <!-- the parts of the application the receiver acts on -->
+        <rect class="box" x="720" y="84" width="200" height="56" rx="10"/>
+        <text class="title" x="820" y="107" text-anchor="middle">Resource server</text>
+        <text class="small" x="820" y="127" text-anchor="middle">rejects revoked access tokens</text>
+
+        <rect class="box" x="720" y="154" width="200" height="56" rx="10"/>
+        <text class="title" x="820" y="177" text-anchor="middle">OIDC client</text>
+        <text class="small" x="820" y="197" text-anchor="middle">ends the sessions concerned</text>
+
+        <rect class="box" x="720" y="224" width="200" height="56" rx="10"/>
+        <text class="title" x="820" y="247" text-anchor="middle">Your handlers</text>
+        <text class="small" x="820" y="267" text-anchor="middle">step-up, audit, anything else</text>
+
+        <!-- arrows, drawn last so that their heads lie on top of the boxes -->
+        <!-- push: the transmitter delivers a signed SET to the application's endpoint -->
+        <path class="arrow accent" marker-end="url(#arrowhead-accent)" d="M190,134 L329,134"/>
+        <text class="small" x="245" y="112" text-anchor="middle">push · RFC 8935</text>
+        <!-- poll: the application fetches the SETs periodically -->
+        <path class="arrow accent" marker-end="url(#arrowhead-accent)" d="M330,188 L191,188"/>
+        <path class="cycle" marker-end="url(#arrowhead-small)" d="M222,210.2 A6.5,6.5 0 1 1 221.2,201"/>
+        <text class="small" x="229" y="210">periodically</text>
+        <text class="small" x="245" y="228" text-anchor="middle">poll · RFC 8936</text>
+        <!-- a Security Event Token on each way: a signed JWT -->
+        <g class="set" transform="translate(222,122)">
+          <rect width="46" height="24" rx="6"/>
+          <text x="23" y="16.5" text-anchor="middle">SET</text>
+        </g>
+        <g class="set" transform="translate(222,176)">
+          <rect width="46" height="24" rx="6"/>
+          <text x="18" y="16.5" text-anchor="middle">SET</text>
+          <path class="seal" d="M35,8.5 a4,4 0 1 1 0,8 a4,4 0 1 1 0,-8 M35,10.5 v2.5 l1.6,1.2"/>
+        </g>
+        <!-- the receiver acts on the application -->
+        <path class="arrow" marker-end="url(#arrowhead)" d="M610,182 C670,182 670,112 719,112"/>
+        <path class="arrow" marker-end="url(#arrowhead)" d="M610,182 L719,182"/>
+        <path class="arrow" marker-end="url(#arrowhead)" d="M610,182 C670,182 670,252 719,252"/>
+      </svg>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3 id="push-or-poll">Push or poll<span class="rfc"><a href="https://www.rfc-editor.org/rfc/rfc8935">RFC 8935</a> · <a href="https://www.rfc-editor.org/rfc/rfc8936">RFC 8936</a></span></h3>
+        <p>A push endpoint on a route of your choice, secured by its own stateless filter chain, or a poller
+          that fetches and acknowledges SETs from the transmitter, with long polling if you want it. Acknowledgements
+          survive a restart, and several instances can share a stream.</p>
+      </div>
+      <div class="card">
+        <h3 id="every-set-verified">Every SET verified<span class="rfc"><a href="https://www.rfc-editor.org/rfc/rfc8417">RFC 8417</a></span></h3>
+        <p>Signature against the transmitter's JWK Set, discovered from its <code>.well-known/ssf-configuration</code>,
+          plus <code>typ</code>, <code>iss</code>, <code>aud</code>, <code>jti</code>, <code>iat</code> and <code>events</code>.
+          The transmitter and every endpoint it publishes must use HTTPS.</p>
+      </div>
+      <div class="card">
+        <h3 id="resource-server-integration">Resource server integration</h3>
+        <p>A CAEP <code>session-revoked</code> event makes the application reject the access tokens of that session,
+          or all tokens of the user issued before the event: built into the Spring Boot starter, a few lines with
+          <code>quarkus-oidc</code>.</p>
+      </div>
+      <div class="card">
+        <h3 id="oidc-client-integration">OIDC client integration</h3>
+        <p><code>session-revoked</code> and <code>credential-change</code> events invalidate the matching local
+          sessions, by session id, subject or email.</p>
+      </div>
+      <div class="card">
+        <h3 id="scim-events">SCIM Events<span class="rfc"><a href="https://www.rfc-editor.org/rfc/rfc9967">RFC 9967</a></span></h3>
+        <p>The provisioning changes of a SCIM service provider, users created, patched, deactivated or deleted, arrive
+          as SETs with a <code>scim</code> subject. <code>SsfScimEventHandler</code> hands them to a method per
+          operation, and a deactivation ends the user's sessions.</p>
+      </div>
+      <div class="card">
+        <h3 id="stream-management">Stream management</h3>
+        <p>Let the application create or update its stream at the transmitter on startup, verify it, and use the
+          whole stream management API through <code>SsfStreamClient</code>. Several transmitters, several Keycloak
+          realms say, are each configured by name; the issuer of a SET selects the one that verifies it.</p>
+      </div>
+      <div class="card">
+        <h3 id="production-details-covered">Production details covered</h3>
+        <p>State in your database when there is one, with migration scripts for the schema, Micrometer metrics,
+          a health indicator for Actuator or SmallRye Health, retries with backoff, and the application starts even
+          while the transmitter is down. Processing is at least once; every SET carries an idempotency key for
+          the side effects of your handlers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="usecases">
+  <div class="wrap">
+    <h2>Use cases</h2>
+    <p class="muted intro">What a receiver does with the events. The first three are the example applications,
+      each for Spring Boot, Quarkus, .NET, Go and Rust, the first also for Python, with a Keycloak setup to run
+      against; the others are handlers of your own.</p>
+    <div class="grid usecases">
+
+      <div class="card usecase">
+        <h3 id="reject-revoked-access-tokens">Reject revoked access tokens</h3>
+        <svg viewBox="0 0 360 200" role="img" aria-label="The identity provider sends a session-revoked SET to the API; a client request with the old access token is answered with 401">
+          <rect class="box" x="14" y="22" width="112" height="48" rx="10"/>
+          <text class="title" x="70" y="43">Identity provider</text>
+          <text class="small" x="70" y="59">revokes a session</text>
+          <rect class="box" x="14" y="130" width="112" height="48" rx="10"/>
+          <text class="title" x="70" y="151">Client</text>
+          <text class="small" x="70" y="167">still holds the token</text>
+          <rect class="box accent" x="226" y="22" width="120" height="156" rx="12"/>
+          <text class="title" x="286" y="46">API</text>
+          <text class="small" x="286" y="62">easyssf receiver</text>
+          <text class="small" x="286" y="96">marks the session</text>
+          <text class="small" x="286" y="110">as revoked</text>
+          <text class="small" x="286" y="140">rejects its tokens</text>
+          <text class="small" x="286" y="154">with 401</text>
+          <path class="arrow accent" marker-end="url(#arrowhead-accent)" d="M126,46 L225,46"/>
+          <text class="small" x="176" y="38">session-revoked</text>
+          <path class="arrow" marker-end="url(#arrowhead)" d="M126,154 L225,154"/>
+          <text class="small" x="176" y="146">request with</text>
+          <text class="small" x="176" y="168">the old token</text>
+        </svg>
+        <p class="caption">Description</p>
+        <p>An OAuth2 resource server trusts an access token until it expires. With a CAEP <code>session-revoked</code>
+          event the API learns that the session is over and rejects the tokens of that session, or all tokens of the
+          user issued before the event, from the next request on. Built into the Spring Boot starter; a few lines on
+          top of <code>quarkus-oidc</code> in Quarkus.</p>
+        <p class="examples-links">Examples:
+          <a href="https://github.com/easyssf/easyssf-java/tree/main/easyssf-receiver-spring-boot-examples/example-resource-server">Spring Boot</a> ·
+          <a href="https://github.com/quarkiverse/quarkus-openid-ssf/tree/main/receiver/examples/example-resource-server">Quarkus</a> ·
+          <a href="https://github.com/easyssf/easyssf-dotnet/tree/main/examples/EasySsf.Examples.ResourceServer">.NET</a> ·
+          <a href="https://github.com/easyssf/easyssf-go/tree/main/examples/resource-server">Go</a> ·
+          <a href="https://github.com/easyssf/easyssf-rust/tree/main/examples/example-resource-server">Rust</a> ·
+          <a href="https://github.com/easyssf/easyssf-python/tree/main/examples/fastapi/resource-server">Python</a></p>
+      </div>
+
+      <div class="card usecase">
+        <h3 id="end-the-sessions-of-a-web-application">End the sessions of a web application</h3>
+        <svg viewBox="0 0 360 200" role="img" aria-label="The identity provider sends session-revoked or credential-change SETs to the web application, which ends the matching local session; the browser's next request has to log in again">
+          <rect class="box" x="14" y="22" width="112" height="48" rx="10"/>
+          <text class="title" x="70" y="43">Identity provider</text>
+          <text class="small" x="70" y="59">logout, new password</text>
+          <rect class="box" x="14" y="130" width="112" height="48" rx="10"/>
+          <text class="title" x="70" y="151">Browser</text>
+          <text class="small" x="70" y="167">has a session cookie</text>
+          <rect class="box accent" x="226" y="22" width="120" height="156" rx="12"/>
+          <text class="title" x="286" y="46">Web application</text>
+          <text class="small" x="286" y="62">easyssf receiver</text>
+          <text class="small" x="286" y="96">finds the session by</text>
+          <text class="small" x="286" y="110">sid, sub or email</text>
+          <text class="small" x="286" y="140">ends it: the next</text>
+          <text class="small" x="286" y="154">request logs in again</text>
+          <path class="arrow accent" marker-end="url(#arrowhead-accent)" d="M126,46 L225,46"/>
+          <text class="small" x="176" y="38">session-revoked</text>
+          <text class="small" x="176" y="60">credential-change</text>
+          <path class="arrow" marker-end="url(#arrowhead)" d="M126,154 L225,154"/>
+          <text class="small" x="176" y="146">next request</text>
+        </svg>
+        <p class="caption">Description</p>
+        <p>An OpenID Connect relying party keeps its own session after the login. When the identity provider ends the
+          session or the user changes a credential, <code>session-revoked</code> and <code>credential-change</code>
+          events let the application find the local session by session id, subject or email and end it, so that the
+          next request goes through the login again.</p>
+        <p class="examples-links">Examples:
+          <a href="https://github.com/easyssf/easyssf-java/tree/main/easyssf-receiver-spring-boot-examples/example-oidc-client">Spring Boot</a> ·
+          <a href="https://github.com/quarkiverse/quarkus-openid-ssf/tree/main/receiver/examples/example-oidc-client">Quarkus</a> ·
+          <a href="https://github.com/easyssf/easyssf-dotnet/tree/main/examples/EasySsf.Examples.OidcClient">.NET</a> ·
+          <a href="https://github.com/easyssf/easyssf-go/tree/main/examples/oidc-client">Go</a> ·
+          <a href="https://github.com/easyssf/easyssf-rust/tree/main/examples/example-oidc-client">Rust</a></p>
+      </div>
+
+      <div class="card usecase">
+        <h3 id="mirror-users-from-scim-events">Mirror users from SCIM Events</h3>
+        <svg viewBox="0 0 360 200" role="img" aria-label="A SCIM service provider sends provisioning events to the application, which creates, updates, deactivates and deletes the users of its own directory">
+          <rect class="box" x="14" y="22" width="112" height="48" rx="10"/>
+          <text class="title" x="70" y="43">SCIM provider</text>
+          <text class="small" x="70" y="59">users and groups</text>
+          <rect class="box" x="14" y="130" width="112" height="48" rx="10"/>
+          <text class="title" x="70" y="151">Local directory</text>
+          <text class="small" x="70" y="167">of the application</text>
+          <rect class="box accent" x="226" y="22" width="120" height="156" rx="12"/>
+          <text class="title" x="286" y="46">Application</text>
+          <text class="small" x="286" y="62">easyssf receiver</text>
+          <text class="small" x="286" y="96">handler per operation:</text>
+          <text class="small" x="286" y="110">create, patch, put, …</text>
+          <text class="small" x="286" y="140">deactivate and delete</text>
+          <text class="small" x="286" y="154">end the user's sessions</text>
+          <path class="arrow accent" marker-end="url(#arrowhead-accent)" d="M126,46 L225,46"/>
+          <text class="small" x="176" y="38">prov:create · patch</text>
+          <text class="small" x="176" y="60">deactivate · delete</text>
+          <path class="arrow" marker-end="url(#arrowhead)" d="M225,154 L127,154"/>
+          <text class="small" x="176" y="146">create, update,</text>
+          <text class="small" x="176" y="168">deactivate users</text>
+        </svg>
+        <p class="caption">Description</p>
+        <p>A SCIM service provider reports the changes of its users as SCIM Events, RFC&nbsp;9967, instead of being polled.
+          The application mirrors them into its own directory with a handler per operation, and a deactivation or
+          deletion also ends the user's sessions. The example runs without an identity provider, driven by the test
+          transmitter, because Keycloak does not emit SCIM Events.</p>
+        <p class="examples-links">Examples:
+          <a href="https://github.com/easyssf/easyssf-java/tree/main/easyssf-receiver-spring-boot-examples/example-scim-provisioning">Spring Boot</a> ·
+          <a href="https://github.com/quarkiverse/quarkus-openid-ssf/tree/main/receiver/examples/example-scim-provisioning">Quarkus</a> ·
+          <a href="https://github.com/easyssf/easyssf-dotnet/tree/main/examples/EasySsf.Examples.ScimProvisioning">.NET</a> ·
+          <a href="https://github.com/easyssf/easyssf-go/tree/main/examples/scim-provisioning">Go</a> ·
+          <a href="https://github.com/easyssf/easyssf-rust/tree/main/examples/example-scim-provisioning">Rust</a></p>
+      </div>
+
+      <div class="card usecase">
+        <h3 id="react-to-risc-account-events">React to RISC account events</h3>
+        <svg viewBox="0 0 360 200" role="img" aria-label="The identity provider sends RISC account events, account-disabled, account-enabled, account-purged, to the application, whose handler locks or unlocks the local account, ends sessions or deletes the user's data">
+          <rect class="box" x="14" y="22" width="112" height="48" rx="10"/>
+          <text class="title" x="70" y="43">Identity provider</text>
+          <text class="small" x="70" y="59">account state changes</text>
+          <rect class="box" x="14" y="130" width="112" height="48" rx="10"/>
+          <text class="title" x="70" y="151">Local accounts</text>
+          <text class="small" x="70" y="167">and the user's data</text>
+          <rect class="box accent" x="226" y="22" width="120" height="156" rx="12"/>
+          <text class="title" x="286" y="46">Application</text>
+          <text class="small" x="286" y="62">your SsfEventHandler</text>
+          <text class="small" x="286" y="96">disabled: lock the</text>
+          <text class="small" x="286" y="110">account, end sessions</text>
+          <text class="small" x="286" y="140">enabled: unlock</text>
+          <text class="small" x="286" y="154">purged: delete data</text>
+          <path class="arrow accent" marker-end="url(#arrowhead-accent)" d="M126,46 L225,46"/>
+          <text class="small" x="176" y="38">account-disabled</text>
+          <text class="small" x="176" y="60">enabled · purged</text>
+          <path class="arrow" marker-end="url(#arrowhead)" d="M225,154 L127,154"/>
+          <text class="small" x="176" y="146">lock, unlock,</text>
+          <text class="small" x="176" y="168">delete</text>
+        </svg>
+        <p class="caption">Description</p>
+        <p>RISC events report what happened to the account itself at the identity provider. An
+          <code>account-disabled</code> event, for a hijacked account say, is the moment to lock the local account and
+          end its sessions; <code>account-enabled</code> lifts the lock; <code>account-purged</code> says the account
+          is gone for good, so the user's data can go too. <code>credential-compromise</code> and the identifier events
+          work the same way. Your <code>SsfEventHandler</code> gets each event with its subject and decides.</p>
+        <p class="examples-links">See <a href="#start">React to any event</a> in Getting started, and the
+          <a href="tools.html#events-risc">RISC events</a> on the tools page.</p>
+      </div>
+
+      <div class="card usecase">
+        <h3 id="track-sessions-for-threat-detection">Track sessions for threat detection</h3>
+        <svg viewBox="0 0 360 200" role="img" aria-label="The identity provider sends session-established and session-presented events to a detection service, which builds a timeline per user, detects lateral movement and raises alerts to the security team">
+          <rect class="box" x="14" y="22" width="112" height="48" rx="10"/>
+          <text class="title" x="70" y="43">Identity provider</text>
+          <text class="small" x="70" y="59">logins and sign-ins</text>
+          <rect class="box" x="14" y="130" width="112" height="48" rx="10"/>
+          <text class="title" x="70" y="151">Security team</text>
+          <text class="small" x="70" y="167">SIEM, SOC</text>
+          <rect class="box accent" x="226" y="22" width="120" height="156" rx="12"/>
+          <text class="title" x="286" y="46">Detection service</text>
+          <text class="small" x="286" y="62">EDR / ITDR · easyssf</text>
+          <text class="small" x="286" y="96">timeline per user:</text>
+          <text class="small" x="286" y="110">IPs, user agent, acr</text>
+          <text class="small" x="286" y="140">detects new locations</text>
+          <text class="small" x="286" y="154">and lateral movement</text>
+          <path class="arrow accent" marker-end="url(#arrowhead-accent)" d="M126,46 L225,46"/>
+          <text class="small" x="176" y="38">session-established</text>
+          <text class="small" x="176" y="60">session-presented</text>
+          <path class="arrow" marker-end="url(#arrowhead)" d="M225,154 L127,154"/>
+          <text class="small" x="176" y="146">alerts, revocation</text>
+          <text class="small" x="176" y="168">requests</text>
+        </svg>
+        <p class="caption">Description</p>
+        <p>Not every receiver protects its own sessions; some watch. A&nbsp;<code>session-established</code> event reports a
+          login with the IP addresses, the user agent fingerprint and the authentication context, and
+          <code>session-presented</code> that the session was used to sign in to another application. An endpoint or
+          identity threat detection service, EDR or ITDR, consumes them to build a timeline per user, spot sign-ins from
+          new places and lateral movement across applications, and alert the security team or have the identity
+          provider revoke the session.</p>
+        <p class="examples-links">See the <a href="tools.html#event-CaepSessionEstablished">session events</a> on the
+          tools page, and <a href="#start">React to any event</a> in Getting started.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <h2>Getting started</h2>
+    <p class="muted intro">Each tab shows the steps for one integration,
+      from the Spring Boot starter to the Python packages. Whichever you choose, it is the same receiver:
+      it verifies, de-duplicates and dispatches events the same way on the JVM, .NET, Go, Rust and Python.</p>
+
+    <div class="switch-row">
+      <span class="switch-label" id="label-platform">Select your platform:</span>
+      <div class="switch" role="tablist" aria-labelledby="label-platform">
+      <button type="button" role="tab" id="tab-java" aria-controls="start-java" aria-selected="true">Java</button>
+      <button type="button" role="tab" id="tab-dotnet" aria-controls="start-dotnet" aria-selected="false" tabindex="-1">.NET</button>
+      <button type="button" role="tab" id="tab-go" aria-controls="start-go" aria-selected="false" tabindex="-1">Go</button>
+      <button type="button" role="tab" id="tab-rust" aria-controls="start-rust" aria-selected="false" tabindex="-1">Rust</button>
+      <button type="button" role="tab" id="tab-python" aria-controls="start-python" aria-selected="false" tabindex="-1">Python</button>
+      </div>
+    </div>
+
+    <div id="start-java" class="platform" role="tabpanel" aria-labelledby="tab-java">
+    <div class="switch-row sub">
+      <span class="switch-label" id="label-java-integration">Pick your integration:</span>
+      <div class="switch sub" role="tablist" aria-labelledby="label-java-integration">
+      <button type="button" role="tab" id="tab-spring-boot" aria-controls="start-spring-boot" aria-selected="true">Spring Boot</button>
+      <button type="button" role="tab" id="tab-quarkus" aria-controls="start-quarkus" aria-selected="false" tabindex="-1">Quarkus</button>
+      <button type="button" role="tab" id="tab-plain" aria-controls="start-plain" aria-selected="false" tabindex="-1">Plain Java</button>
+      </div>
+    </div>
+
+    <div id="start-spring-boot" class="framework" role="tabpanel" aria-labelledby="tab-spring-boot">
+    <p class="muted">Three steps for a Spring Boot application with the servlet stack.</p>
+    <div class="two steps">
+      <div class="step">
+        <h3 id="spring-boot-add-the-starter">Add the starter</h3>
+<pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;org.easyssf&lt;/groupId&gt;
+    &lt;artifactId&gt;easyssf-receiver-spring-boot-starter&lt;/artifactId&gt;
+    &lt;version&gt;0.8.0&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+        <p class="muted">From <a href="https://central.sonatype.com/namespace/org.easyssf">Maven Central</a>, where
+          all modules are listed. Snapshots of <code>main</code> are on the
+          <a href="https://central.sonatype.com/repository/maven-snapshots/org/easyssf/">Central snapshot repository</a>.</p>
+      </div>
+      <div class="step">
+        <h3 id="spring-boot-name-the-transmitter">Name the transmitter</h3>
+<pre><code class="language-yaml">easyssf:
+  receiver:
+    transmitter-issuer: https://idp.example/realms/demo
+    expected-audience: https://my-app.example
+    push:
+      expected-auth-header: Bearer ${SSF_PUSH_SECRET}</code></pre>
+        <p class="muted">The audience is required, unless the application creates or looks up its stream, which
+          tells it: a receiver that cannot know the audience of its SETs does not start.</p>
+      </div>
+    </div>
+    <div class="step" style="margin-top:20px">
+      <h3 id="spring-boot-create-the-stream">Create the stream</h3>
+      <p class="muted">Create a stream with push delivery at the transmitter that points to
+        <code>https://my-app.example/ssf/push</code> and sends the configured header, or set
+        <code>easyssf.receiver.stream.management: receiver</code> and let the application create it.
+        With <code>spring-boot-starter-security-oauth2-resource-server</code> or
+        <code>spring-boot-starter-security-oauth2-client</code> on the classpath, revoked sessions are handled
+        from then on without further code.</p>
+    </div>
+
+    <h3 id="spring-boot-react-to-any-event" style="margin-top:28px">React to any event</h3>
+<pre><code class="language-java">@Component
+class StepUpHandler extends SsfCaepEventHandler {
+
+    @Override
+    protected void onAssuranceLevelChange(SsfCaepEvent event, SsfEventContext eventContext) {
+        if ("decrease".equals(event.changeDirection())) {
+            SsfSubject subject = eventContext.subject();
+            // subject.subject(), subject.sessionId(), subject.email(), event.currentLevel() ...
+        }
+    }
+
+}</code></pre>
+    <p class="muted" style="margin-top:12px"><code>SsfCaepEventHandler</code> and <code>SsfRiscEventHandler</code> hand each
+      CAEP or RISC event of a SET to a method per event type, with its claims typed; <code>SsfEventHandler</code>
+      gets every verified SET as it is. Handlers run before the SET is acknowledged. If one throws, the
+      transmitter is expected to deliver the SET again, so a SET is handled at least once and
+      <code>eventContext.idempotencyKey()</code> is the key for a handler's side effects.</p>
+
+    <h3 id="spring-boot-example-applications" style="margin-top:28px">Example applications</h3>
+    <p class="muted">Complete Spring Boot applications with a Keycloak setup, in the
+      <a href="https://github.com/easyssf/easyssf-java/tree/main/easyssf-receiver-spring-boot-examples">examples module</a>:</p>
+    <ul class="examples">
+      <li><a href="https://github.com/easyssf/easyssf-java/tree/main/easyssf-receiver-spring-boot-examples/example-resource-server">OAuth2 resource server</a>: rejects the access tokens of revoked sessions.</li>
+      <li><a href="https://github.com/easyssf/easyssf-java/tree/main/easyssf-receiver-spring-boot-examples/example-oidc-client">OIDC relying party</a>: ends the local sessions the events concern.</li>
+      <li><a href="https://github.com/easyssf/easyssf-java/tree/main/easyssf-receiver-spring-boot-examples/example-scim-provisioning">SCIM provisioning</a>: mirrors SCIM users into a local directory from SCIM Events.</li>
+    </ul>
+    </div>
+
+    <div id="start-quarkus" class="framework" role="tabpanel" aria-labelledby="tab-quarkus" hidden>
+    <p class="muted">Three steps for a Quarkus application.</p>
+    <div class="two steps">
+      <div class="step">
+        <h3 id="quarkus-add-the-extension">Add the extension</h3>
+<pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;io.quarkiverse.openid-ssf&lt;/groupId&gt;
+    &lt;artifactId&gt;quarkus-openid-ssf-receiver&lt;/artifactId&gt;
+    &lt;version&gt;0.8.0&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+        <p class="muted">Or <code>quarkus ext add io.quarkiverse.openid-ssf:quarkus-openid-ssf-receiver</code>.
+          From <a href="https://central.sonatype.com/namespace/io.quarkiverse.openid-ssf">Maven Central</a>;
+          <a href="https://github.com/quarkiverse/quarkus-openid-ssf/releases/tag/0.8.0">0.8.0</a> is built on
+          easyssf 0.8.0: poll delivery that survives restarts and runs on several instances, long polling, SCIM Events
+          and the typed CAEP and RISC handlers, like the Spring Boot starter. The extension is versioned and released
+          on its own; the versions coincide this time.</p>
+      </div>
+      <div class="step">
+        <h3 id="quarkus-name-the-transmitter">Name the transmitter</h3>
+<pre><code class="language-properties">quarkus.openid-ssf.receiver.transmitter-issuer=https://idp.example/realms/demo
+quarkus.openid-ssf.receiver.events-requested=CaepSessionRevoked,CaepCredentialChange
+quarkus.openid-ssf.receiver.push.delivery-endpoint-url=https://my-app.example/ssf/push
+quarkus.openid-ssf.receiver.push.expected-auth-header=Bearer ${SSF_PUSH_SECRET}</code></pre>
+      </div>
+    </div>
+    <div class="step" style="margin-top:20px">
+      <h3 id="quarkus-create-the-stream">Create the stream</h3>
+      <p class="muted">By default the application creates or updates its stream at the transmitter on startup
+        and tells the transmitter to send the configured header. It authenticates at the stream management API
+        with a client of the transmitter:</p>
+<pre><code class="language-properties">quarkus.openid-ssf.receiver.oauth2.token-endpoint=https://idp.example/realms/demo/protocol/openid-connect/token
+quarkus.openid-ssf.receiver.oauth2.client-id=my-app
+quarkus.openid-ssf.receiver.oauth2.client-secret=${SSF_CLIENT_SECRET}</code></pre>
+      <p class="muted" style="margin-top:12px">Or set <code>quarkus.openid-ssf.receiver.stream-management=TRANSMITTER</code>
+        and the <code>stream-id</code> of a stream an operator created. With <code>quarkus-oidc</code> in the same
+        application, set <code>quarkus.http.auth.proactive=false</code>, so that the header the transmitter sends to
+        the push endpoint is not taken for an access token. Rejecting revoked access tokens and ending revoked sessions
+        take a few lines on top of <code>SsfTokenRevocationEventHandler</code>, a <code>SecurityIdentityAugmentor</code>
+        in a resource server and a <code>TokenStateManager</code> in a web application; the
+        <a href="https://github.com/quarkiverse/quarkus-openid-ssf/tree/main/receiver/examples">examples</a> show both.</p>
+    </div>
+
+    <h3 id="quarkus-react-to-any-event" style="margin-top:28px">React to any event</h3>
+<pre><code class="language-java">@ApplicationScoped
+public class StepUpHandler extends SsfCaepEventHandler {
+
+    @Override
+    protected void onAssuranceLevelChange(SsfCaepEvent event, SsfEventContext eventContext) {
+        if ("decrease".equals(event.changeDirection())) {
+            SsfSubject subject = eventContext.subject();
+            // subject.subject(), subject.sessionId(), subject.email(), event.currentLevel() ...
+        }
+    }
+
+}</code></pre>
+    <p class="muted" style="margin-top:12px">Every <code>SsfEventHandler</code> bean is invoked for every verified SET,
+      before the transmitter gets its answer; <code>SsfCaepEventHandler</code> and <code>SsfRiscEventHandler</code> hand
+      each CAEP or RISC event to a method per event type, with its claims typed. If a handler throws, the transmitter
+      is expected to deliver the SET again, so a SET is handled at least once and
+      <code>eventContext.idempotencyKey()</code> is the key for a handler's side effects.</p>
+
+    <h3 id="quarkus-example-applications" style="margin-top:28px">Example applications</h3>
+    <p class="muted">Complete Quarkus applications with a Keycloak setup, in the
+      <a href="https://github.com/quarkiverse/quarkus-openid-ssf/tree/main/receiver/examples">examples of quarkus-openid-ssf</a>:</p>
+    <ul class="examples">
+      <li><a href="https://github.com/quarkiverse/quarkus-openid-ssf/tree/main/receiver/examples/example-resource-server">OAuth2 resource server</a>: rejects the access tokens of revoked sessions.</li>
+      <li><a href="https://github.com/quarkiverse/quarkus-openid-ssf/tree/main/receiver/examples/example-oidc-client">OIDC relying party</a>: ends the local sessions the events concern.</li>
+      <li><a href="https://github.com/quarkiverse/quarkus-openid-ssf/tree/main/receiver/examples/example-scim-provisioning">SCIM provisioning</a>: mirrors SCIM users into a local directory from SCIM Events.</li>
+    </ul>
+    </div>
+
+    <div id="start-plain" class="framework" role="tabpanel" aria-labelledby="tab-plain" hidden>
+    <p class="muted">For any other framework, or none: <code>easyssf-receiver</code> has no framework dependencies. Add it,
+      assemble the parts you need and call them from the endpoint or scheduler of your application. The Spring Boot
+      starter and the Quarkus extension are two such integrations.</p>
+    <div class="two steps">
+      <div class="step">
+        <h3 id="plain-add-the-library">Add the library</h3>
+<pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;org.easyssf&lt;/groupId&gt;
+    &lt;artifactId&gt;easyssf-receiver&lt;/artifactId&gt;
+    &lt;version&gt;0.8.0&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+        <p class="muted">A Java module that depends on <code>easyssf-core</code>, Nimbus JOSE + JWT and SLF4J only. Add
+          <code>easyssf-receiver-jdbc</code> for database-backed stores.</p>
+      </div>
+      <div class="step">
+        <h3 id="plain-assemble-the-receiver">Assemble the receiver</h3>
+        <p class="muted">A metadata resolver and a verifier for the transmitter, a processor that de-duplicates and
+          dispatches to your handlers, and a push handler or a poller for the delivery method of your stream. The
+          code below is the whole of it.</p>
+      </div>
+    </div>
+    <div class="step" style="margin-top:20px">
+      <h3 id="plain-wire-it-into-your-framework">Wire it into your framework</h3>
+      <p class="muted">Call the push handler from the endpoint the transmitter posts SETs to and return its status
+        and body, or start the poller from your scheduler. Create the stream at the transmitter, or let
+        <code>SsfStreamClient</code> do it; <code>SsfTransmitter</code> assembles the parts for one transmitter and
+        wakes the poller up as soon as the stream is registered.</p>
+    </div>
+
+    <h3 id="plain-all-of-it-in-one-place" style="margin-top:28px">All of it in one place</h3>
+<pre><code class="language-java">SsfHttpClient httpClient = new JdkSsfHttpClient();
+String issuer = "https://idp.example/realms/demo";
+
+SsfTransmitterMetadataResolver metadata = new SsfTransmitterMetadataResolver(issuer, null, httpClient);
+NimbusSsfSetVerifier verifier = new NimbusSsfSetVerifier(issuer,
+        () -&gt; metadata.resolve().jwksUri().toString(), httpClient);
+verifier.setExpectedAudience("https://my-app.example");
+
+SsfEventHandler handler = (eventContext) -&gt; {
+    if (eventContext.hasEvent("CaepSessionRevoked")) {
+        SsfSubject subject = eventContext.subjectFor("CaepSessionRevoked");
+        // end the session subject.sessionId() of the user subject.subject()
+    }
+};
+SsfSetProcessor processor = new SsfSetProcessor(verifier, new InMemorySsfJtiDedupStore(10_000), List.of(handler));
+
+// PUSH: call this from the endpoint the transmitter posts SETs to
+SsfPushHandler pushHandler = new SsfPushHandler(processor, "Bearer " + pushSecret);
+SsfPushResponse response = pushHandler.handle(authorizationHeader, requestBody);
+
+// POLL: fetch SETs from the transmitter instead
+SsfPoller poller = new SsfPoller(httpClient, tokenProvider, () -&gt; pollEndpoint, processor);
+poller.start();</code></pre>
+    <p class="muted" style="margin-top:12px">Handlers run before the SET is acknowledged. If one throws, the push handler
+      answers with an error and the poller does not acknowledge the SET, so the transmitter delivers it again. A SET is
+      claimed in the de-duplication store while its handlers run, so two instances never acknowledge a SET one of them
+      failed on; <code>eventContext.idempotencyKey()</code> is the key for a handler's side effects.</p>
+    <p class="muted" style="margin-top:12px">There is no example application for plain Java yet; the
+      <a href="https://github.com/easyssf/easyssf-java#readme">README</a> walks through the assembly, and the handlers of the
+      Spring Boot and Quarkus examples are plain Java you can reuse.</p>
+    </div>
+    </div>
+
+    <div id="start-dotnet" class="framework" role="tabpanel" aria-labelledby="tab-dotnet" hidden>
+    <p class="muted">Three steps for an ASP.NET Core application on .NET 10, with
+      <a href="https://github.com/easyssf/easyssf-dotnet">easyssf-dotnet</a>, the port of the receiver to .NET: feature
+      complete relative to the Java library, with the same conformance test results, database tables and Keycloak
+      setup, released under the version of the Java library it matches.</p>
+    <div class="two steps">
+      <div class="step">
+        <h3 id="dotnet-add-the-packages">Add the packages</h3>
+<pre><code class="language-xml">&lt;PackageReference Include=&quot;EasySsf.Receiver.Hosting&quot; Version=&quot;0.8.0&quot; /&gt;
+&lt;PackageReference Include=&quot;EasySsf.Receiver.AspNetCore&quot; Version=&quot;0.8.0&quot; /&gt;</code></pre>
+        <p class="muted">From <a href="https://www.nuget.org/profiles/easyssf">NuGet</a>, where all packages are listed:
+          <code>EasySsf.Receiver.Hosting</code> for any <code>Microsoft.Extensions.Hosting</code> application and
+          <code>EasySsf.Receiver.AspNetCore</code> for the push endpoint and the revocation hooks; add
+          <code>EasySsf.Receiver.Data</code> for database-backed stores. .NET 10.</p>
+      </div>
+      <div class="step">
+        <h3 id="dotnet-name-the-transmitter">Name the transmitter</h3>
+<pre><code class="language-json">{
+  &quot;EasySsf&quot;: {
+    &quot;Receiver&quot;: {
+      &quot;TransmitterIssuer&quot;: &quot;https://idp.example/realms/demo&quot;,
+      &quot;ExpectedAudience&quot;: &quot;https://my-app.example&quot;,
+      &quot;Push&quot;: { &quot;ExpectedAuthHeader&quot;: &quot;Bearer s3cr3t&quot; }
+    }
+  }
+}</code></pre>
+        <p class="muted">In <code>appsettings.json</code>, bound from <code>EasySsf:Receiver</code> and validated on
+          start. The audience is required, unless the application creates or looks up its stream, which tells it.</p>
+      </div>
+    </div>
+    <div class="step" style="margin-top:20px">
+      <h3 id="dotnet-create-the-stream">Create the stream</h3>
+      <p class="muted">Create a stream with push delivery at the transmitter that points to
+        <code>https://my-app.example/ssf/push</code> and sends the configured header, or set
+        <code>"Stream": { "Management": "Receiver" }</code> and let the application create it.
+        <code>AddSsfTokenRevocation()</code> then rejects the access tokens of revoked sessions and users in a
+        JwtBearer scheme, and <code>AddSsfSessionRevocation()</code> signs revoked cookie sessions out on their
+        next request, one line each.</p>
+    </div>
+
+    <h3 id="dotnet-react-to-any-event" style="margin-top:28px">React to any event</h3>
+<pre><code class="language-csharp">var builder = WebApplication.CreateBuilder(args);
+builder.AddSsfReceiver()                       // binds EasySsf:Receiver, validates on start
+    .AddEventHandler&lt;StepUpHandler&gt;();         // any ISsfEventHandler, SsfCaepEventHandler, ...
+var app = builder.Build();
+app.MapSsfPush();                              // POST /ssf/push: the SET authenticates itself
+app.Run();
+
+class StepUpHandler(IStepUp stepUp) : SsfCaepEventHandler
+{
+    protected override Task OnAssuranceLevelChangeAsync(SsfCaepEvent caepEvent, SsfEventContext eventContext,
+            CancellationToken cancellationToken)
+    {
+        return (caepEvent.ChangeDirection == &quot;decrease&quot;)
+            ? stepUp.RequireAsync(eventContext.Subject.Subject, caepEvent.CurrentLevel, cancellationToken)
+            : Task.CompletedTask;
+    }
+}</code></pre>
+    <p class="muted" style="margin-top:12px"><code>SsfCaepEventHandler</code>, <code>SsfRiscEventHandler</code> and
+      <code>SsfScimEventHandler</code> hand each event of a SET to a method per event type, with its claims typed;
+      <code>ISsfEventHandler</code> gets every verified SET as it is. Handlers run before the SET is acknowledged.
+      If one throws, the transmitter is expected to deliver the SET again, so a SET is handled at least once and
+      <code>eventContext.IdempotencyKey</code> is the key for a handler's side effects.</p>
+
+    <h3 id="dotnet-example-applications" style="margin-top:28px">Example applications</h3>
+    <p class="muted">Complete ASP.NET Core applications with a Keycloak setup, in the
+      <a href="https://github.com/easyssf/easyssf-dotnet/tree/main/examples/">examples of easyssf-dotnet</a>:</p>
+    <ul class="examples">
+      <li><a href="https://github.com/easyssf/easyssf-dotnet/tree/main/examples/EasySsf.Examples.ResourceServer">OAuth2 resource server</a>: rejects the access tokens of revoked sessions.</li>
+      <li><a href="https://github.com/easyssf/easyssf-dotnet/tree/main/examples/EasySsf.Examples.OidcClient">OIDC relying party</a>: rejects the cookie of a session Keycloak ended, or whose password changed.</li>
+      <li><a href="https://github.com/easyssf/easyssf-dotnet/tree/main/examples/EasySsf.Examples.ScimProvisioning">SCIM provisioning</a>: mirrors SCIM users into a local directory from SCIM Events.</li>
+    </ul>
+    </div>
+
+    <div id="start-go" class="framework" role="tabpanel" aria-labelledby="tab-go" hidden>
+    <p class="muted">Three steps for a Go application on <code>net/http</code>, or chi, gorilla/mux, gin or echo, with
+      <a href="https://github.com/easyssf/easyssf-go">easyssf-go</a>, the port of the receiver to Go: feature complete
+      relative to the Java library, with the same conformance test results, database tables and Keycloak setup,
+      released under the version of the Java library it matches.</p>
+    <div class="two steps">
+      <div class="step">
+        <h3 id="go-add-the-module">Add the module</h3>
+<pre><code class="language-sh">go get github.com/easyssf/easyssf-go@v0.8.0</code></pre>
+        <p class="muted">One module: <code>receiver</code> is the receiver, <code>ssf</code> the vocabulary of SETs, subjects
+          and events, <code>receiver/sqlstore</code> the stores on <code>database/sql</code> for SQLite, PostgreSQL and
+          MySQL, and <code>ssftest</code> a transmitter for your tests. Go 1.26 or later, no cgo.</p>
+      </div>
+      <div class="step">
+        <h3 id="go-name-the-transmitter">Name the transmitter</h3>
+<pre><code class="language-yaml">easyssf:
+  receiver:
+    transmitter-issuer: https://idp.example/realms/demo
+    expected-audience: https://my-app.example
+    push:
+      expected-auth-header: "Bearer s3cr3t"</code></pre>
+        <p class="muted">The keys of the Spring Boot starter, bound into <code>receiver.Config</code> with
+          <code>yaml.v3</code>, koanf, viper or <code>encoding/json</code> over <code>receiver.DefaultConfig()</code>,
+          and validated when the receiver is built. The audience is required, unless the application creates or
+          looks up its stream, which tells it.</p>
+      </div>
+    </div>
+    <div class="step" style="margin-top:20px">
+      <h3 id="go-create-the-stream">Create the stream</h3>
+      <p class="muted">Create a stream with push delivery at the transmitter that points to
+        <code>https://my-app.example/ssf/push</code> and sends the configured header, or set
+        <code>stream.management: receiver</code> and let the application create it.
+        <code>receiver.RevocationMiddleware</code> then rejects the access tokens of revoked sessions and users
+        behind your token validation, and a <code>SessionTerminator</code> over your session store ends the sessions
+        the events name.</p>
+    </div>
+
+    <h3 id="go-react-to-any-event" style="margin-top:28px">React to any event</h3>
+<pre><code class="language-go">rcv, err := receiver.New(config,                     // validated here, every failure at once
+    receiver.WithLogger(slog.Default()),
+    receiver.WithHandler(receiver.Caep(stepUp{})))   // any Handler; Caep, Risc and Scim dispatch by type
+if err != nil {
+    log.Fatal(err)
+}
+rcv.Start(ctx)                                       // registers the stream, starts polling
+defer rcv.Stop(context.Background())                 // sends the acknowledgements it owes
+mux.Handle("POST "+rcv.PushEndpointPath(), rcv.PushHandler()) // POST /ssf/push: the SET authenticates itself
+
+type stepUp struct{ receiver.NoopCaepHandler }
+
+func (stepUp) OnAssuranceLevelChange(ctx context.Context, event *caep.Event, set *receiver.Context) error {
+    if event.ChangeDirection() == "decrease" {
+        return requireStepUp(ctx, set.Subject().Sub(), event.CurrentLevel())
+    }
+    return nil
+}</code></pre>
+    <p class="muted" style="margin-top:12px"><code>receiver.Caep</code>, <code>receiver.Risc</code> and
+      <code>receiver.Scim</code> hand each event of a SET to a method per event type, with its claims typed;
+      <code>receiver.ForEventFunc</code> takes a function for one event type, and a <code>receiver.Handler</code>
+      gets every verified SET as it is. Handlers run before the SET is acknowledged. If one returns an error or
+      panics, the transmitter is expected to deliver the SET again, so a SET is handled at least once and
+      the SET's <code>jti</code> is the key for a handler's side effects.</p>
+
+    <h3 id="go-example-applications" style="margin-top:28px">Example applications</h3>
+    <p class="muted">Complete Go applications with a Keycloak setup, in the
+      <a href="https://github.com/easyssf/easyssf-go/tree/main/examples/">examples of easyssf-go</a>:</p>
+    <ul class="examples">
+      <li><a href="https://github.com/easyssf/easyssf-go/tree/main/examples/resource-server">OAuth2 resource server</a>: rejects the access tokens of revoked sessions, pushed or polled.</li>
+      <li><a href="https://github.com/easyssf/easyssf-go/tree/main/examples/oidc-client">OIDC relying party</a>: ends the local session Keycloak revoked, or whose password changed.</li>
+      <li><a href="https://github.com/easyssf/easyssf-go/tree/main/examples/scim-provisioning">SCIM provisioning</a>: mirrors SCIM users into a local directory from SCIM Events.</li>
+    </ul>
+    </div>
+
+    <div id="start-rust" class="framework" role="tabpanel" aria-labelledby="tab-rust" hidden>
+    <p class="muted">Three steps for a Rust application on axum, with
+      <a href="https://github.com/easyssf/easyssf-rust">easyssf-rust</a>, the port of the receiver to Rust: feature
+      complete relative to the Java library, with the same database tables and Keycloak setup, released under the
+      version of the Java library it matches. actix-web has a crate of its own, other frameworks call the push
+      handler directly.</p>
+    <div class="two steps">
+      <div class="step">
+        <h3 id="rust-add-the-crates">Add the crates</h3>
+<pre><code class="language-toml">[dependencies]
+easyssf-receiver = "0.8.0"
+easyssf-receiver-axum = "0.8.0"</code></pre>
+        <p class="muted">From <a href="https://crates.io/crates/easyssf-receiver">crates.io</a>: <code>easyssf-receiver</code>
+          is the receiver without a web framework, <code>easyssf-receiver-axum</code> the push router and the
+          revocation layers for axum, or <code>easyssf-receiver-actix-web</code> for actix-web; add
+          <code>easyssf-receiver-sqlx</code> for database-backed stores. Rust 1.94 or later.</p>
+      </div>
+      <div class="step">
+        <h3 id="rust-name-the-transmitter">Name the transmitter</h3>
+<pre><code class="language-toml">[easyssf.receiver]
+transmitter-issuer = "https://idp.example/realms/demo"
+expected-audience = "https://my-app.example"
+[easyssf.receiver.push]
+expected-auth-header = "Bearer s3cr3t"</code></pre>
+        <p class="muted">The keys of the Spring Boot starter, deserialized with serde into <code>SsfReceiverConfig</code>
+          from TOML, YAML, JSON or the environment through figment, config-rs or the crate of your choice, and
+          validated when the receiver is built. The audience is required, unless the application creates or looks up
+          its stream, which tells it.</p>
+      </div>
+    </div>
+    <div class="step" style="margin-top:20px">
+      <h3 id="rust-create-the-stream">Create the stream</h3>
+      <p class="muted">Create a stream with push delivery at the transmitter that points to
+        <code>https://my-app.example/ssf/push</code> and sends the configured header, or set
+        <code>management = "receiver"</code> under <code>[easyssf.receiver.stream]</code> and let the application
+        create it. <code>SsfRevocationLayer</code> then rejects the access tokens of revoked sessions and users behind
+        your token validation, and <code>SsfSessionRevocationLayer</code> signs revoked tower-sessions out on their next
+        request.</p>
+    </div>
+
+    <h3 id="rust-react-to-any-event" style="margin-top:28px">React to any event</h3>
+<pre><code class="language-rust">use easyssf_receiver::{BoxError, SsfReceiver, caep::{SsfCaepEventHandler, caep}, event::SsfEventContext};
+use easyssf_receiver_axum::push_router_for;
+
+let config: SsfReceiverConfig = figment.extract_inner("easyssf.receiver")?;
+let receiver = SsfReceiver::builder(config)       // validates the configuration
+    .handler(caep(StepUp))                        // any SsfEventHandler; caep, risc and scim dispatch by type
+    .build()?;
+receiver.start();                                 // registers the stream, starts polling
+let app = Router::new().merge(push_router_for(&amp;receiver)); // POST /ssf/push: the SET authenticates itself
+
+struct StepUp;
+
+impl SsfCaepEventHandler for StepUp {
+    async fn on_assurance_level_change(&amp;self, event: SsfCaepEvent, context: SsfEventContext) -> Result&lt;(), BoxError&gt; {
+        if event.change_direction().as_deref() == Some("decrease") {
+            step_up.require(context.subject().subject(), event.current_level()).await?;
+        }
+        Ok(())
+    }
+}</code></pre>
+    <p class="muted" style="margin-top:12px"><code>SsfCaepEventHandler</code>, <code>SsfRiscEventHandler</code> and
+      <code>SsfScimEventHandler</code> hand each event of a SET to a method per event type, with its claims typed;
+      <code>for_event</code> takes a closure for one event type, and an <code>SsfEventHandler</code> gets every verified
+      SET as it is. Handlers run before the SET is acknowledged. If one returns an error, the transmitter is
+      expected to deliver the SET again, so a SET is handled at least once and
+      <code>context.idempotency_key()</code> is the key for a handler's side effects.</p>
+
+    <h3 id="rust-example-applications" style="margin-top:28px">Example applications</h3>
+    <p class="muted">Complete axum applications with a Keycloak setup, in the
+      <a href="https://github.com/easyssf/easyssf-rust/tree/main/examples/">examples of easyssf-rust</a>:</p>
+    <ul class="examples">
+      <li><a href="https://github.com/easyssf/easyssf-rust/tree/main/examples/example-resource-server">OAuth2 resource server</a>: rejects the access tokens of revoked sessions, pushed or polled, with Prometheus metrics.</li>
+      <li><a href="https://github.com/easyssf/easyssf-rust/tree/main/examples/example-oidc-client">OIDC relying party</a>: ends the tower-sessions session Keycloak revoked, or whose password changed.</li>
+      <li><a href="https://github.com/easyssf/easyssf-rust/tree/main/examples/example-scim-provisioning">SCIM provisioning</a>: mirrors SCIM users into a local directory from SCIM Events.</li>
+    </ul>
+    </div>
+
+    <div id="start-python" class="framework" role="tabpanel" aria-labelledby="tab-python" hidden>
+    <p class="muted">Three steps for a Python application on FastAPI, with
+      <a href="https://github.com/easyssf/easyssf-python">easyssf-python</a>, the port of the receiver to Python on
+      asyncio: at feature parity with the Java library, with the same configuration keys and Keycloak setup, released
+      under the version of the Java library it matches. Other frameworks mount the push endpoint as an ASGI or a WSGI
+      app.</p>
+    <div class="two steps">
+      <div class="step">
+        <h3 id="python-add-the-packages">Add the packages</h3>
+<pre><code class="language-sh">pip install easyssf-receiver-fastapi==0.8.0</code></pre>
+        <p class="muted">From <a href="https://pypi.org/project/easyssf-receiver/">PyPI</a>, or with
+          <code>uv add</code>: <code>easyssf-receiver</code> is the receiver without a web framework, which
+          <code>easyssf-receiver-fastapi</code> brings along with the push router, the revocation dependency and the
+          lifespan for FastAPI; <code>easyssf-test</code> is the test transmitter. Python 3.11 or later.</p>
+      </div>
+      <div class="step">
+        <h3 id="python-name-the-transmitter">Name the transmitter</h3>
+<pre><code class="language-yaml">easyssf:
+  receiver:
+    transmitter-issuer: https://idp.example/realms/demo
+    expected-audience: https://my-app.example
+    push:
+      expected-auth-header: "Bearer s3cr3t"</code></pre>
+        <p class="muted">The keys of the Spring Boot starter, read by <code>ReceiverConfig.from_mapping</code> from a
+          parsed YAML, TOML or JSON file or any mapping, and validated when the receiver is built; a key it does not
+          know is an error that names the one it resembles. The audience is required, unless the application creates
+          or looks up its stream, which tells it.</p>
+      </div>
+    </div>
+    <div class="step" style="margin-top:20px">
+      <h3 id="python-create-the-stream">Create the stream</h3>
+      <p class="muted">Create a stream with push delivery at the transmitter that points to
+        <code>https://my-app.example/ssf/push</code> and sends the configured header, or set
+        <code>stream.management: receiver</code> and let the application create it.
+        <code>revocation_dependency</code> then rejects the access tokens of revoked sessions and users behind your
+        token validation, and a <code>session_terminator</code> given to the receiver ends server-side sessions as
+        the event arrives.</p>
+    </div>
+
+    <h3 id="python-react-to-any-event" style="margin-top:28px">React to any event</h3>
+<pre><code class="language-python">from fastapi import FastAPI
+
+from easyssf.core import caep
+from easyssf.fastapi import push_router_for, receiver_lifespan
+from easyssf.receiver import CaepHandler, EventContext, Receiver, ReceiverConfig, caep_handler
+
+
+class StepUp(CaepHandler):
+    async def on_assurance_level_change(self, event: caep.Event, context: EventContext) -&gt; None:
+        if event.change_direction == "decrease":
+            await step_up.require(context.subject.sub, event.current_level)
+
+
+config = ReceiverConfig.from_mapping(settings["easyssf"]["receiver"])
+receiver = Receiver(config, handlers=[caep_handler(StepUp())])  # validates the configuration
+
+app = FastAPI(lifespan=receiver_lifespan(receiver))  # registers the stream, starts polling
+app.include_router(push_router_for(receiver))  # POST /ssf/push: the SET authenticates itself</code></pre>
+    <p class="muted" style="margin-top:12px"><code>CaepHandler</code>, <code>RiscHandler</code> and
+      <code>ScimHandler</code> hand each event of a SET to a method per event type, with its claims typed;
+      <code>for_event</code> takes a function for one event type, and any <code>async def</code>, plain function or
+      object with an <code>async handle(context)</code> method gets every verified SET as it is. Handlers run before
+      the SET is acknowledged. If one raises, the transmitter is expected to deliver the SET again, so a SET is
+      handled at least once and a handler's side effects should be idempotent.</p>
+
+    <h3 id="python-example-applications" style="margin-top:28px">Example applications</h3>
+    <p class="muted">A complete FastAPI application with a Keycloak setup, in the
+      <a href="https://github.com/easyssf/easyssf-python/tree/main/examples/">examples of easyssf-python</a>:</p>
+    <ul class="examples">
+      <li><a href="https://github.com/easyssf/easyssf-python/tree/main/examples/fastapi/resource-server">OAuth2 resource server</a>: rejects the access tokens of revoked sessions, pushed or polled.</li>
+    </ul>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3 id="subjects-as-the-spec-defines-them">Subjects as the spec defines them</h3>
+        <p><code>SsfSubject</code> is the <code>sub_id</code> of the SET: a subject identifier in any RFC 9493 format
+          (<code>iss_sub</code>, <code>email</code>, <code>opaque</code>, <code>account</code>, <code>phone_number</code>,
+          <code>did</code>, <code>uri</code>, <code>aliases</code>), the <code>scim</code> format of RFC 9967, or a complex subject with its <code>user</code>,
+          <code>session</code>, <code>device</code>, <code>tenant</code> and other members. Shortcuts cover the common
+          cases, nothing is lost.</p>
+      </div>
+      <div class="card">
+        <h3 id="your-own-event-type-aliases">Your own event type aliases</h3>
+        <p>The SSF, CAEP and RISC event types have built-in aliases such as <code>CaepSessionRevoked</code>. Register
+          aliases for vendor specific event types, in configuration or in code, and use them wherever an event type is
+          named. The URIs stay canonical; an alias can never redefine another.</p>
+      </div>
+      <div class="card">
+        <h3 id="test-your-receiver">Test your receiver</h3>
+        <p><code>easyssf-test</code> brings a transmitter that runs inside your test JVM: it signs SETs, serves metadata
+          and keys, hands out tokens and emulates the stream and poll endpoints. Push a revocation, assert the effect.
+          The tests of the Spring Boot starter and of the Quarkus extension use it.</p>
+      </div>
+    </div>
+
+    <div class="note">easyssf is pre-1.0 and its API may still change. The Java modules are on
+      <a href="https://central.sonatype.com/namespace/org.easyssf">Maven Central</a>, the .NET packages on
+      <a href="https://www.nuget.org/profiles/easyssf">NuGet</a>, the Go module at
+      <a href="https://pkg.go.dev/github.com/easyssf/easyssf-go">pkg.go.dev</a>, the Rust crates on
+      <a href="https://crates.io/crates/easyssf-receiver">crates.io</a>, the Python packages on
+      <a href="https://pypi.org/project/easyssf-receiver/">PyPI</a> and the source on
+      <a href="https://github.com/easyssf">GitHub</a>. See the <a href="https://github.com/easyssf/easyssf-java#readme">README</a> for the
+      complete configuration reference of the Spring Boot starter, and the
+      <a href="https://github.com/quarkiverse/quarkus-openid-ssf#readme">README of quarkus-openid-ssf</a> for the one
+      of the Quarkus extension.</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>easyssf is open source under the Apache License 2.0. Contact: <a href="mailto:oss@easyssf.org">oss@easyssf.org</a></span>
+    <span>
+      <a href="about.html">About</a> ·
+      <a href="https://github.com/easyssf/easyssf-java">GitHub</a> ·
+      <a href="https://github.com/easyssf/easyssf-java/issues">Issues</a> ·
+      <a href="https://github.com/easyssf/easyssf-java#readme">Documentation</a>
+    </span>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+<script src="start.js"></script>
+</body>
+</html>

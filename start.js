@@ -1,8 +1,8 @@
 // The framework switch of the getting started section: a tablist per level, the platform and,
 // for Java, the framework. The panels are the elements the tabs point to with aria-controls; a
 // tablist inside a panel belongs to that panel. The choice is kept in localStorage and a panel
-// can be linked to directly (index.html#start-quarkus), as can a heading inside one
-// (index.html#quarkus-example-applications): the link selects the tab, and the tabs around it.
+// can be linked to directly (receiver.html#start-quarkus), as can a heading inside one
+// (receiver.html#quarkus-example-applications): the link selects the tab, and the tabs around it.
 // A link icon after the platform tabs points to the panel shown and copies that link; it is built
 // here, as it is of no use without this script. A fragment in the address bar that names a panel
 // follows the tabs, so that it never names a panel other than the one shown.
