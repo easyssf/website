@@ -49,7 +49,7 @@
       "url": "https://easyssf.org/",
       "codeRepository": "https://github.com/easyssf/easyssf-java",
       "programmingLanguage": "Java",
-      "runtimePlatform": ["Java 21", "Spring Boot 4.1", "Quarkus 3.27"],
+      "runtimePlatform": ["Java 21", "Spring Boot 4.2", "Quarkus 3.27"],
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "description": "A library that adds an OpenID Shared Signals Framework (SSF) receiver to Java, .NET, Go, Rust and Python applications, with a Spring Boot starter, a Quarkus extension, an ASP.NET Core integration, a net/http handler, axum and actix-web crates and a FastAPI integration: it verifies security event tokens, revokes access tokens and ends sessions when the identity provider says so.",
       "keywords": ["Shared Signals Framework", "SSF", "CAEP", "RISC", "SCIM Events", "Security Event Token", "OpenID", "Spring Boot", "Quarkus", "Java", ".NET", "Go", "Rust", "Python", "FastAPI", "Keycloak"],
@@ -100,7 +100,7 @@
     accounts, and SCIM Events about changes to your users, rejects the affected access tokens, ends the affected
     sessions, and hands everything else to your code.</p>
   <div class="badges">
-    <a class="badge" href="#code">0.8 on every platform</a>
+    <a class="badge" href="#code">0.9 on every platform</a>
     <span class="badge">Apache License 2.0</span>
     <a class="badge" href="https://github.com/easyssf/easyssf-java/tree/main/easyssf-receiver-spring-boot-conformance-tests">OpenID conformance suite tested</a>
   </div>
@@ -193,7 +193,7 @@
   <div class="wrap">
     <h2>Code</h2>
     <p class="muted intro">One receiver in six repositories on GitHub, each with its examples, Keycloak setup and tests,
-      on one release line, currently 0.8. The Java library sets the line: the&nbsp;.NET, Go, Rust and Python ports
+      on one release line, currently 0.9. The Java library sets the line: the&nbsp;.NET, Go, Rust and Python ports
       follow its minor version once they are at feature parity, with the same configuration keys and database tables,
       and release patches of their own in between. The Quarkus extension, a Quarkiverse project, is versioned on its
       own and names the easyssf release it is built on.</p>
@@ -201,18 +201,18 @@
       <div class="card repo">
         <span class="platform">Java</span>
         <h3 id="repo-easyssf-java"><a href="https://github.com/easyssf/easyssf-java">easyssf-java <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></h3>
-        <p class="version">Latest version: 0.8.0</p>
+        <p class="version">Latest version: 0.9.0</p>
         <p>The Java library: the receiver, the Spring Boot starter, the JDBC stores and the test transmitter.
           On Maven Central under <code>org.easyssf</code>.</p>
         <div class="badges">
-          <span class="badge">Spring Boot 4.1</span>
+          <span class="badge">Spring Boot 4.2</span>
           <span class="badge">Java 21+</span>
         </div>
       </div>
       <div class="card repo">
         <span class="platform">Java</span>
         <h3 id="repo-quarkus-openid-ssf"><a href="https://github.com/quarkiverse/quarkus-openid-ssf">quarkus-openid-ssf <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></h3>
-        <p class="version">Latest version: 0.8.0</p>
+        <p class="version">Latest version: 0.9.0</p>
         <p>The Quarkus extension is based on the easyssf Java library, with Dev UI and native image support. On Maven Central under
           <code>io.quarkiverse.openid-ssf</code>.</p>
         <div class="badges">
@@ -222,7 +222,7 @@
       <div class="card repo">
         <span class="platform">.NET</span>
         <h3 id="repo-easyssf-dotnet"><a href="https://github.com/easyssf/easyssf-dotnet">easyssf-dotnet <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></h3>
-        <p class="version">Latest version: 0.8.0</p>
+        <p class="version">Latest version: 0.9.0</p>
         <p>The port for .NET 10: hosting, the ASP.NET Core integration, the ADO.NET stores and test support.
           On NuGet.</p>
         <div class="badges">
@@ -232,7 +232,7 @@
       <div class="card repo">
         <span class="platform">Go</span>
         <h3 id="repo-easyssf-go"><a href="https://github.com/easyssf/easyssf-go">easyssf-go <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></h3>
-        <p class="version">Latest version: 0.8.0</p>
+        <p class="version">Latest version: 0.9.0</p>
         <p>The port for Go 1.26: the receiver on <code>net/http</code>, the stores on <code>database/sql</code> and
           the test transmitter, in one module.</p>
         <div class="badges">
@@ -242,7 +242,7 @@
       <div class="card repo">
         <span class="platform">Rust</span>
         <h3 id="repo-easyssf-rust"><a href="https://github.com/easyssf/easyssf-rust">easyssf-rust <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></h3>
-        <p class="version">Latest version: 0.8.0</p>
+        <p class="version">Latest version: 0.9.0</p>
         <p>The port for Rust 1.94: the receiver, axum and actix-web, the sqlx stores and the test transmitter.
           On crates.io.</p>
         <div class="badges">
@@ -252,7 +252,7 @@
       <div class="card repo">
         <span class="platform">Python</span>
         <h3 id="repo-easyssf-python"><a href="https://github.com/easyssf/easyssf-python">easyssf-python <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></h3>
-        <p class="version">Latest version: 0.8.0</p>
+        <p class="version">Latest version: 0.9.0</p>
         <p>The port for Python 3.11: the asyncio receiver, the FastAPI integration and the test transmitter.
           On PyPI.</p>
         <div class="badges">

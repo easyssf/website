@@ -440,7 +440,7 @@
 <pre><code class="language-xml">&lt;dependency&gt;
     &lt;groupId&gt;org.easyssf&lt;/groupId&gt;
     &lt;artifactId&gt;easyssf-receiver-spring-boot-starter&lt;/artifactId&gt;
-    &lt;version&gt;0.8.0&lt;/version&gt;
+    &lt;version&gt;0.9.0&lt;/version&gt;
 &lt;/dependency&gt;</code></pre>
         <p class="muted">From <a href="https://central.sonatype.com/namespace/org.easyssf">Maven Central</a>, where
           all modules are listed. Snapshots of <code>main</code> are on the
@@ -505,12 +505,12 @@ class StepUpHandler extends SsfCaepEventHandler {
 <pre><code class="language-xml">&lt;dependency&gt;
     &lt;groupId&gt;io.quarkiverse.openid-ssf&lt;/groupId&gt;
     &lt;artifactId&gt;quarkus-openid-ssf-receiver&lt;/artifactId&gt;
-    &lt;version&gt;0.8.0&lt;/version&gt;
+    &lt;version&gt;0.9.0&lt;/version&gt;
 &lt;/dependency&gt;</code></pre>
         <p class="muted">Or <code>quarkus ext add io.quarkiverse.openid-ssf:quarkus-openid-ssf-receiver</code>.
           From <a href="https://central.sonatype.com/namespace/io.quarkiverse.openid-ssf">Maven Central</a>;
-          <a href="https://github.com/quarkiverse/quarkus-openid-ssf/releases/tag/0.8.0">0.8.0</a> is built on
-          easyssf 0.8.0: poll delivery that survives restarts and runs on several instances, long polling, SCIM Events
+          <a href="https://github.com/quarkiverse/quarkus-openid-ssf/releases/tag/0.9.0">0.9.0</a> is built on
+          easyssf 0.9.0: poll delivery that survives restarts and runs on several instances, long polling, SCIM Events
           and the typed CAEP and RISC handlers, like the Spring Boot starter. The extension is versioned and released
           on its own; the versions coincide this time.</p>
       </div>
@@ -578,7 +578,7 @@ public class StepUpHandler extends SsfCaepEventHandler {
 <pre><code class="language-xml">&lt;dependency&gt;
     &lt;groupId&gt;org.easyssf&lt;/groupId&gt;
     &lt;artifactId&gt;easyssf-receiver&lt;/artifactId&gt;
-    &lt;version&gt;0.8.0&lt;/version&gt;
+    &lt;version&gt;0.9.0&lt;/version&gt;
 &lt;/dependency&gt;</code></pre>
         <p class="muted">A Java module that depends on <code>easyssf-core</code>, Nimbus JOSE + JWT and SLF4J only. Add
           <code>easyssf-receiver-jdbc</code> for database-backed stores.</p>
@@ -640,8 +640,8 @@ poller.start();</code></pre>
     <div class="two steps">
       <div class="step">
         <h3 id="dotnet-add-the-packages">Add the packages</h3>
-<pre><code class="language-xml">&lt;PackageReference Include=&quot;EasySsf.Receiver.Hosting&quot; Version=&quot;0.8.0&quot; /&gt;
-&lt;PackageReference Include=&quot;EasySsf.Receiver.AspNetCore&quot; Version=&quot;0.8.0&quot; /&gt;</code></pre>
+<pre><code class="language-xml">&lt;PackageReference Include=&quot;EasySsf.Receiver.Hosting&quot; Version=&quot;0.9.0&quot; /&gt;
+&lt;PackageReference Include=&quot;EasySsf.Receiver.AspNetCore&quot; Version=&quot;0.9.0&quot; /&gt;</code></pre>
         <p class="muted">From <a href="https://www.nuget.org/profiles/easyssf">NuGet</a>, where all packages are listed:
           <code>EasySsf.Receiver.Hosting</code> for any <code>Microsoft.Extensions.Hosting</code> application and
           <code>EasySsf.Receiver.AspNetCore</code> for the push endpoint and the revocation hooks; add
@@ -714,7 +714,7 @@ class StepUpHandler(IStepUp stepUp) : SsfCaepEventHandler
     <div class="two steps">
       <div class="step">
         <h3 id="go-add-the-module">Add the module</h3>
-<pre><code class="language-sh">go get github.com/easyssf/easyssf-go@v0.8.0</code></pre>
+<pre><code class="language-sh">go get github.com/easyssf/easyssf-go@v0.9.0</code></pre>
         <p class="muted">One module: <code>receiver</code> is the receiver, <code>ssf</code> the vocabulary of SETs, subjects
           and events, <code>receiver/sqlstore</code> the stores on <code>database/sql</code> for SQLite, PostgreSQL and
           MySQL, and <code>ssftest</code> a transmitter for your tests. Go 1.26 or later, no cgo.</p>
@@ -789,8 +789,8 @@ func (stepUp) OnAssuranceLevelChange(ctx context.Context, event *caep.Event, set
       <div class="step">
         <h3 id="rust-add-the-crates">Add the crates</h3>
 <pre><code class="language-toml">[dependencies]
-easyssf-receiver = "0.8.0"
-easyssf-receiver-axum = "0.8.0"</code></pre>
+easyssf-receiver = "0.9.0"
+easyssf-receiver-axum = "0.9.0"</code></pre>
         <p class="muted">From <a href="https://crates.io/crates/easyssf-receiver">crates.io</a>: <code>easyssf-receiver</code>
           is the receiver without a web framework, <code>easyssf-receiver-axum</code> the push router and the
           revocation layers for axum, or <code>easyssf-receiver-actix-web</code> for actix-web; add
@@ -866,7 +866,7 @@ impl SsfCaepEventHandler for StepUp {
     <div class="two steps">
       <div class="step">
         <h3 id="python-add-the-packages">Add the packages</h3>
-<pre><code class="language-sh">pip install easyssf-receiver-fastapi==0.8.0</code></pre>
+<pre><code class="language-sh">pip install easyssf-receiver-fastapi==0.9.0</code></pre>
         <p class="muted">From <a href="https://pypi.org/project/easyssf-receiver/">PyPI</a>, or with
           <code>uv add</code>: <code>easyssf-receiver</code> is the receiver without a web framework, which
           <code>easyssf-receiver-fastapi</code> brings along with the push router, the revocation dependency and the
